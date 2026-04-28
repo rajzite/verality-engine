@@ -1,0 +1,21 @@
+# Build
+target/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Maven wrapper (optional)
+.mvn/
+mvnw
+mvnw.cmd
+
+# Logs
+*.log
+
+# Class files
+*.class
+
+# OS
+.DS_Store

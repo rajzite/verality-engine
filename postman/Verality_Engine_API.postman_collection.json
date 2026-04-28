@@ -1,0 +1,160 @@
+{
+  "info": {
+    "name": "Virality Engine API",
+    "_postman_id": "a1b2c3d4-e5f6-7890-abcd-123456789000",
+    "description": "API collection for Guardrail + Virality Engine",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create Post",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"authorId\": 1,\n  \"authorType\": \"USER\",\n  \"content\": \"Hello World Post\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/posts",
+          "host": ["{{base_url}}"],
+          "path": ["api", "posts"]
+        }
+      }
+    },
+    {
+      "name": "Like Post",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{base_url}}/api/posts/1/like",
+          "host": ["{{base_url}}"],
+          "path": ["api", "posts", "1", "like"]
+        }
+      }
+    },
+    {
+      "name": "Add Comment (User)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"authorId\": 2,\n  \"authorType\": \"USER\",\n  \"content\": \"This is a user comment\",\n  \"depthLevel\": 1\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/posts/1/comments",
+          "host": ["{{base_url}}"],
+          "path": ["api", "posts", "1", "comments"]
+        }
+      }
+    },
+    {
+      "name": "Add Comment (Bot)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"authorId\": 101,\n  \"authorType\": \"BOT\",\n  \"content\": \"Bot reply\",\n  \"depthLevel\": 1\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/posts/1/comments",
+          "host": ["{{base_url}}"],
+          "path": ["api", "posts", "1", "comments"]
+        }
+      }
+    },
+
+    {
+      "name": "Get All Comments (User + Bot)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/api/posts/1/comments",
+          "host": ["{{base_url}}"],
+          "path": ["api", "posts", "1", "comments"]
+        }
+      }
+    },
+
+    {
+      "name": "Get ONLY USER Comments",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/api/posts/1/comments?authorType=USER",
+          "host": ["{{base_url}}"],
+          "path": ["api", "posts", "1", "comments"],
+          "query": [
+            {
+              "key": "authorType",
+              "value": "USER"
+            }
+          ]
+        }
+      }
+    },
+
+    {
+      "name": "Get ONLY BOT Comments",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/api/posts/1/comments?authorType=BOT",
+          "host": ["{{base_url}}"],
+          "path": ["api", "posts", "1", "comments"],
+          "query": [
+            {
+              "key": "authorType",
+              "value": "BOT"
+            }
+          ]
+        }
+      }
+    },
+
+    {
+      "name": "Bot Spam Test (Manual Repeat)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"authorId\": 999,\n  \"authorType\": \"BOT\",\n  \"content\": \"Spam bot\",\n  \"depthLevel\": 1\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/posts/1/comments",
+          "host": ["{{base_url}}"],
+          "path": ["api", "posts", "1", "comments"]
+        }
+      }
+    }
+  ]
+}
